@@ -39,6 +39,7 @@ dependencies:
   injectable_generator: ^2.8.1
   build_runner: ^2.6.0
   flutter_otp_text_field: ^1.1.0+2
+  carousel_slider: 5.1.1
 
 dev_dependencies:
   flutter_test:

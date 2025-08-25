@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'ChangePassword.dart';
+import 'DashboardScreen.dart';
 import 'EmailLogin.dart';
 import 'LoginScreen.dart';
 import 'VerifyOtp.dart';
@@ -24,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen>{
     Timer(Duration(seconds: 3), () {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => ChangePassword()),
+        MaterialPageRoute(builder: (context) => DashboardScreen()),
       );
     });
   }
@@ -32,6 +33,7 @@ class _SplashScreenState extends State<SplashScreen>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       backgroundColor: Colors.blue,
       body: Container(
         decoration: BoxDecoration(
@@ -42,6 +44,7 @@ class _SplashScreenState extends State<SplashScreen>{
         ),
         child: null,
       ),
+
     );
   }
 }

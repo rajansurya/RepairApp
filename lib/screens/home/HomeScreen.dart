@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
+import '../DashboardScreen.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -20,7 +22,14 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
+      drawer: const AppDrawer(),
+      appBar: AppBar(
+        iconTheme: const IconThemeData(color: Colors.white),
+        title: Text("Dashboard"),
+        centerTitle: true,
+        backgroundColor: Color(0xFF2D4B6E),
+        titleTextStyle: TextStyle(color: Color(0xFFFFFFFF)),
+      ),
       body: Column(
         children: [
           // ✅ Carousel

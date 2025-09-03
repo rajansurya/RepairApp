@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:repair_project/screens/profile/ProfileTabNavigator.dart';
 import 'package:repair_project/screens/search/SearchTabNavigator.dart';
-
 import 'AppRoutes.dart';
 import 'favorites/FavoritesTabNavigator.dart';
 import 'home/HomeTabNavigator.dart';
+
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -42,18 +42,13 @@ class DrawerWithTabs extends State<DashboardScreen> {
     GlobalKey<NavigatorState>(),
   ];
 
-  /*final List<Widget> _tabs = const [
-    HomeTabNavigator(), // Tab 0
-    SearchTabNavigator(), // Tab 1
-    FavoritesTabNavigator(), // Tab 2
-    ProfileTabNavigator(), // Tab 3
-  ];*/
 
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
     });
   }
+
   Future<bool> _handleBackPressed() async {
     final currentNavigator = _navigatorKeys[_selectedIndex].currentState!;
     if (currentNavigator.canPop()) {
@@ -66,8 +61,8 @@ class DrawerWithTabs extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-     canPop: false,
-      onPopInvokedWithResult: (didPop,result) async {
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
         final shouldExit = await _handleBackPressed();
         if (shouldExit) {
@@ -76,20 +71,14 @@ class DrawerWithTabs extends State<DashboardScreen> {
         }
       },
       child: Scaffold(
-        drawer: const AppDrawer(),
-        appBar: AppBar(
-          iconTheme: const IconThemeData(color: Colors.white),
-          title: Text("Dashboard"),
-          centerTitle: true,
-          backgroundColor: Color(0xFF2D4B6E),
-          titleTextStyle: TextStyle(color: Color(0xFFFFFFFF)),
-        ),
-        body: IndexedStack(index: _selectedIndex, children: [
-          HomeTabNavigator(navigatorKey: _navigatorKeys[0]),
-          SearchTabNavigator(navigatorKey: _navigatorKeys[1]),
-          ProfileTabNavigator(navigatorKey: _navigatorKeys[2]),
-          FavoritesTabNavigator(navigatorKey: _navigatorKeys[3],)
-        ]
+        body: IndexedStack(
+          index: _selectedIndex,
+          children: [
+            HomeTabNavigator(navigatorKey: _navigatorKeys[0]),
+            SearchTabNavigator(navigatorKey: _navigatorKeys[1]),
+            ProfileTabNavigator(navigatorKey: _navigatorKeys[2]),
+            FavoritesTabNavigator(navigatorKey: _navigatorKeys[3]),
+          ],
         ),
 
         /*// 👇 Body will be routed

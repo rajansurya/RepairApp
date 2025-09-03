@@ -5,11 +5,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import 'ChangePassword.dart';
+import 'login/ChangePassword.dart';
 import 'DashboardScreen.dart';
-import 'EmailLogin.dart';
-import 'LoginScreen.dart';
-import 'VerifyOtp.dart';
+import 'login/EmailLogin.dart';
+import 'login/LoginScreen.dart';
+import 'login/VerifyOtp.dart';
 
 class SplashScreen extends StatefulWidget{
   const SplashScreen({super.key});
